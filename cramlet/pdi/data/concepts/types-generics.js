@@ -205,9 +205,9 @@ replace(lamp);`,
     {
       type: "mc", lec: [3],
       q: "Why is <code>List&lt;int&gt;</code> illegal?",
-      options: ["Lists can’t hold numbers", "Type parameters must be reference types, so you use <code>List&lt;Integer&gt;</code>", "<code>int</code> is deprecated", "It’s legal"],
+      options: ["Lists can’t hold numbers at all; you need an int[] array instead", "Type parameters must be reference types, so you use <code>List&lt;Integer&gt;</code>", "It’s legal, but every add() autoboxes, so <code>List&lt;Integer&gt;</code> is preferred", "<code>int</code> is a keyword, so it can’t appear inside angle brackets"],
       answer: 1,
-      whys: ["Lists can hold numbers through Integer.", null, "int isn’t deprecated.", "It’s illegal; type arguments must be reference types."],
+      whys: ["Lists can hold numbers through the wrapper Integer.", null, "It isn’t legal at all; the compiler rejects it.", "The rule is about reference vs primitive types, not keywords."],
       explain: "Generics only work with reference types. Wrappers like <code>Integer</code> fill the gap, with autoboxing doing the conversion.",
     },
     {

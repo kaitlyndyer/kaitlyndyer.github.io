@@ -118,9 +118,9 @@ registerExam("polymorphism", [
   {
     id: "mc6-declared-limits", type: "mc", lec: [2], sec: "lookup",
     q: "<code>IoTDevice d = new DimmableLight(\"desk\");</code>. Why doesn’t <code>d.setBrightness(40)</code> compile?",
-    options: ["DimmableLight has no setBrightness", "The compiler only allows methods of the declared type, IoTDevice", "setBrightness is private", "Dynamic dispatch is disabled"],
+    options: ["DimmableLight inherits setBrightness from IoTDevice but marks it private", "The compiler only allows methods of the declared type, IoTDevice", "Dynamic dispatch picks IoTDevice’s version, which doesn’t take an int", "Constructing a subclass into an interface variable disables its extra methods"],
     answer: 1,
-    whys: ["DimmableLight does have setBrightness, but the declared type IoTDevice doesn’t.", null, "It’s public; the problem is the declared type.", "Dispatch still works; the compiler stops this call before runtime."],
+    whys: ["IoTDevice doesn’t declare setBrightness at all; DimmableLight adds it.", null, "Dispatch happens at run time; this fails earlier, at compile time.", "The object keeps all its methods; the compiler just checks the declared type."],
     explain: "The declared type decides what you may call; the actual type decides which version runs.",
   },
   {

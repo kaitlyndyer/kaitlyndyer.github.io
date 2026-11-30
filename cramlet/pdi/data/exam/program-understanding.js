@@ -519,9 +519,9 @@ registerExam("program-understanding", [
   {
     id: "mc6-recursion-check", type: "mc", lec: [5], sec: "combined",
     q: "When reviewing a recursive method, what should you check first to rule out infinite recursion?",
-    options: ["That it has a Javadoc comment", "That every call makes progress toward a base case that will be reached", "That it calls itself only once per call", "That it’s static"],
+    options: ["That it’s declared static, so each call doesn’t create another object on the heap", "That every call makes progress toward a base case that will be reached", "That it calls itself only once per invocation, so the call tree stays linear", "That its Javadoc documents the maximum recursion depth for callers"],
     answer: 1,
-    whys: ["Docs don’t stop infinite recursion.", null, "Calling itself twice is fine (like tree recursion), as long as each call makes progress.", "static has nothing to do with whether it ends."],
+    whys: ["static has nothing to do with whether recursion ends.", null, "Calling itself twice is fine (tree recursion) as long as each call makes progress.", "Documentation doesn’t stop infinite recursion."],
     explain: "For example, <code>countdown(n - 2)</code> with base case <code>n == 0</code> skips 0 for odd n.",
   },
 ]);

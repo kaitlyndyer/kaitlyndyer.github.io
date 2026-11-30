@@ -34,4 +34,38 @@ window.STUDY.cast = [
       { name: "ExactQuantity, FractionalQuantity, RangeQuantity", kind: "subclasses", c: "inheritance", html: "The kinds of Quantity: an exact amount (2.5 cups), a fraction (1/2 cup), and a range (2–3 cups). Each must keep Quantity’s promises (Liskov), and only FractionalQuantity has fraction methods like <code>getNumerator()</code>, so calling it through a <code>Quantity</code> variable doesn’t compile." },
     ],
   },
+  {
+    title: "Testing the thermostat (Lecture 11)",
+    intro: "The running example for test doubles, Mockito and testability.",
+    items: [
+      { name: "ThermostatController", kind: "class", c: "testability", html: "Reads a <code>TemperatureSensor</code>, then tells the <code>HVACService</code> to heat or cool, and may alert a <code>NotificationService</code>. The first version created its own collaborators with <code>new</code>, so it was untestable; the fix takes all three through the constructor." },
+      { name: "TemperatureSensor", kind: "interface", c: "testing", html: "In tests it’s usually a <b>stub</b>: <code>when(sensor.readTemperature(\"livingRoom\")).thenReturn(65.0)</code> feeds the controller input." },
+      { name: "HVACService", kind: "interface", c: "testing", html: "In tests it’s usually the <b>mock</b> that gets checked: <code>verify(hvac).activate(\"livingRoom\")</code>." },
+      { name: "TimeProvider", kind: "interface", c: "testability", html: "Wraps “what time is it?” so tests control it: <code>SystemTimeProvider</code> in production, <code>FixedTimeProvider</code> in tests." },
+      { name: "DeviceHealthAssessor", kind: "class", c: "testability", html: "What you get when a private method that needs testing is extracted into its own class." },
+    ],
+  },
+  {
+    title: "Patterns from lecture (Lectures 9, 10, 17)",
+    intro: "The classes each pattern was taught with.",
+    items: [
+      { name: "InstrumentedHashSet", kind: "class", c: "solid", html: "<code>extends HashSet</code> to count adds. <code>addAll</code> of 3 counts 6, because HashSet’s <code>addAll</code> calls the overridden <code>add</code>. The composition version, <code>InstrumentedSet implements Set</code>, wraps a Set and counts correctly." },
+      { name: "BrokenLight", kind: "class", c: "solid", html: "A Light subclass whose operations throw: the Liskov Substitution violation." },
+      { name: "Beverage, BeverageWithIngredient, BeverageWithMilk", kind: "decorator", c: "decorator-strategy", html: "Decorator: <code>BeverageWithIngredient</code> is-a Beverage and has-a <code>delegate</code> Beverage. <code>BeverageWithMilk.getCost()</code> = milk + <code>delegate.getCost()</code>." },
+      { name: "Arranger, Sorter, MergeSorter, HybridMergeSorter", kind: "strategy", c: "decorator-strategy", html: "Strategy: <code>Arranger</code> holds a <code>Sorter</code> passed in the constructor. HybridMergeSorter switches to insertion sort for small ranges (a composite strategy)." },
+      { name: "ThermostatTextScriptProcessor", kind: "class", c: "command", html: "The CLI. First a giant if-else ladder; after refactoring, its parser is a <b>factory method</b> that returns <code>ThermostatCommand</code>s." },
+      { name: "ThermostatCommand, CreateThermostatCommand, ChangeAllThermostatsCommand", kind: "command", c: "command", html: "<code>execute(service, view)</code>. Records carry each command’s arguments. ChangeAll is a <b>macro command</b> built from ChangeTemperature commands." },
+    ],
+  },
+  {
+    title: "Architecture, domain and GUI (Lectures 14, 15, 18)",
+    items: [
+      { name: "EnergyOptimizer", kind: "core class", c: "architecture", html: "Hexagonal core. Takes <code>EnergyPricePort</code>, <code>DeviceControlPort</code>, <code>UserPreferencesPort</code> in its constructor, so it’s testable with stubs and works with any adapter." },
+      { name: "GridPriceApiAdapter, ZigbeeDeviceAdapter, PostgresPreferencesAdapter", kind: "adapters", c: "architecture", html: "Each implements a port for one technology. Swap one without touching the core." },
+      { name: "Turtle, TracingTurtle, TurtleController", kind: "domain model", c: "requirements", html: "Turtle has the position, so it gets <code>move</code>/<code>turn</code> (Information Expert). TracingTurtle records Lines, so it creates them (Creator). TurtleController handles <code>parseInput</code> (Controller)." },
+      { name: "RecipePanelController", kind: "JavaFX controller", c: "gui", html: "Named by <code>fx:controller</code>; <code>@FXML Button scaleButton</code> matches <code>fx:id</code>; <code>handleScale</code> calls <code>model.scale(...)</code>." },
+      { name: "EchoViewModel", kind: "ViewModel", c: "gui", html: "MVVM: exposes <code>echoStringProperty()</code>; the View binds a Label to it. No reference to the View, so it’s testable without UI." },
+      { name: "Marcus and Dorothy", kind: "personas", c: "usability", html: "Marcus (45, 50+ devices) values productivity and flexibility; Dorothy (75) wants light-switch simplicity, so learnability and retainability." },
+    ],
+  },
 ];

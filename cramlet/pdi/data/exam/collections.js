@@ -215,9 +215,9 @@ registerExam("collections", [
   {
     id: "mc6-hashset-needs", type: "mc", lec: [3, 6], sec: "sets",
     q: "A <code>HashSet&lt;Room&gt;</code> keeps duplicate rooms even though <code>Room</code> overrides <code>equals</code>. What is the most likely cause?",
-    options: ["HashSet doesn’t use equals", "<code>Room</code> doesn’t override <code>hashCode</code> consistently with equals", "Rooms must be Comparable", "<code>Room</code> must also override <code>toString</code>"],
+    options: ["HashSet compares elements with == unless they implement Comparable", "<code>Room</code> doesn’t override <code>hashCode</code> consistently with equals", "<code>Room</code> must implement Comparable for HashSet to detect duplicates", "<code>Room</code> must also override <code>toString</code> so HashSet can compare keys"],
     answer: 1,
-    whys: ["HashSet does use equals, but only after hashCode has picked the bucket.", null, "Comparable matters for TreeSet, not HashSet.", "toString is only for printing; collections never use it for equality."],
+    whys: ["HashSet uses hashCode to pick a bucket, then equals; Comparable doesn’t matter.", null, "Comparable matters for TreeSet, not HashSet.", "toString is only for printing; collections never use it."],
     explain: "Hash-based sets use hashCode to find the bucket, then equals. Equal objects must have equal hash codes.",
   },
   {

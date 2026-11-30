@@ -3,9 +3,9 @@ registerExam("tooling", [
   {
     id: "mc-javac", type: "mc", lec: [2], sec: "two-steps",
     q: "What does <code>javac Fan.java</code> produce?",
-    options: ["Machine code for your CPU", "Bytecode in <code>Fan.class</code>, which the JVM runs", "An HTML documentation page", "A Gradle build file"],
+    options: ["Machine code for your CPU in <code>Fan.exe</code>", "Bytecode in <code>Fan.class</code>, which the JVM runs", "A <code>Fan.jar</code> archive ready to distribute", "A copy of <code>Fan.java</code> checked for errors"],
     answer: 1,
-    whys: ["javac produces bytecode for the JVM, not CPU machine code.", null, "Javadoc makes HTML docs, not javac.", "Gradle files are written by hand, not produced by javac."],
+    whys: ["javac doesn’t produce native machine code.", null, "A jar is built by a separate tool or Gradle task.", "javac does check for errors, but it also produces bytecode."],
     explain: "<code>javac</code> compiles source into platform-independent <b>bytecode</b> (<code>.class</code> files); <code>java</code> then runs that bytecode on the JVM. That’s “write once, run anywhere.”",
   },
   {
@@ -91,9 +91,9 @@ registerExam("tooling", [
   {
     id: "mc6-jdk-jre", type: "mc", lec: [2], sec: "ecosystem",
     q: "Which statement best describes the JDK?",
-    options: ["Only the virtual machine that runs bytecode", "The development kit: tools like <code>javac</code> plus everything needed to run Java", "A build tool like Gradle", "A testing library"],
+    options: ["Only the virtual machine that runs bytecode", "The development kit: tools like <code>javac</code> plus everything needed to run Java", "The standard library of classes like String and List", "The build tool that downloads dependencies and runs tests"],
     answer: 1,
-    whys: ["That’s the JVM.", null, "Gradle is a separate build tool.", "JUnit is a separate library."],
+    whys: ["That’s the JVM.", null, "The JDK includes the library, but it’s more than that.", "That’s Gradle."],
     explain: "The JDK is for developing (it includes the compiler); running Java needs the JRE/JVM, which the JDK includes.",
   },
   {
@@ -107,9 +107,9 @@ registerExam("tooling", [
   {
     id: "mc6-gradlew", type: "mc", lec: [2], sec: "gradle",
     q: "What’s the main purpose of the <code>gradlew</code> wrapper script checked into a project?",
-    options: ["It formats the code", "It lets anyone build the project with the right Gradle version without installing Gradle first", "It replaces javac", "It stores the project’s dependencies"],
+    options: ["It downloads the project’s library dependencies before each build", "It lets anyone build with the right Gradle version without installing Gradle", "It compiles the code faster than calling javac directly", "It records the exact versions of every dependency the project uses"],
     answer: 1,
-    whys: ["Spotless or google-java-format formats code.", null, "Gradle still calls javac.", "Dependencies are declared in build.gradle and downloaded."],
+    whys: ["Gradle itself downloads dependencies, listed in the build file.", null, "It runs Gradle; it isn’t a faster compiler.", "Dependency versions live in the build file, not in the wrapper."],
     explain: "The wrapper downloads and runs the Gradle version the project expects, so every machine builds the same way.",
   },
 

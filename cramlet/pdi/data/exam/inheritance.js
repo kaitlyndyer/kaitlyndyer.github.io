@@ -137,9 +137,9 @@ registerExam("inheritance", [
   {
     id: "mc6-duplication", type: "mc", lec: [2], sec: "rules",
     q: "<code>Light</code>, <code>Fan</code>, and <code>Thermostat</code> each have identical <code>name</code> fields and <code>identifyPrefix()</code> methods. What does the lecture recommend?",
-    options: ["Leave the copies; they’re small", "Move the shared parts up into a common (abstract) base class", "Make all three classes final", "Put the method in a utility class"],
+    options: ["Leave the copies: duplication is safer than coupling the three classes together", "Move the shared parts up into a common (abstract) base class", "Make all three classes final so the copies can’t drift apart through overriding", "Put identifyPrefix() in a static utility class and keep a name field in each"],
     answer: 1,
-    whys: ["Small copies still drift apart, and a fix has to be made in three places.", null, "final stops subclassing; it doesn’t remove the duplicate code.", "A utility class separates the method from the data it works on, so it isn’t the lecture’s fix."],
+    whys: ["Small copies still drift apart, and every fix must be made three times.", null, "final stops subclassing; it doesn’t remove the duplicated code.", "A utility class separates the method from the data it works on, so it isn’t the lecture’s fix."],
     explain: "Avoid duplication by moving shared parts up, as with <code>BaseIoTDevice</code>.",
   },
 

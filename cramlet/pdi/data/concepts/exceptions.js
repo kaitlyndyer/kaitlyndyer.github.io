@@ -163,9 +163,9 @@ public void testInvalidBrightness() {
     {
       type: "mc", lec: [2],
       q: "Which is the most concise JUnit 5 way to test that a constructor throws?",
-      options: ["<code>assertTrue(false)</code>", "<code>assertThrows(IllegalArgumentException.class, () -&gt; new DimmableLight(\"x\", -10))</code>", "<code>@Test(expected = ...)</code>", "Print the stack trace and look at it"],
+      options: ["<code>try { new DimmableLight(\"x\", -10); fail(); } catch (Exception e) {}</code>", "<code>assertThrows(IllegalArgumentException.class, () -&gt; new DimmableLight(\"x\", -10))</code>", "<code>@Test(expected = IllegalArgumentException.class)</code> on the test method in JUnit 5", "<code>assertEquals(IllegalArgumentException.class, new DimmableLight(\"x\", -10))</code>"],
       answer: 1,
-      whys: ["assertTrue(false) always fails; it doesn’t check for an exception.", null, "That’s JUnit 4 syntax, not JUnit 5.", "Looking at output by hand isn’t an automated test."],
+      whys: ["That works, but it’s the long-winded JUnit 3 pattern and also swallows other exceptions.", null, "That’s JUnit 4 syntax; JUnit 5 uses assertThrows.", "A constructor returns an object, never an exception class, so this can’t pass."],
       explain: "<code>assertThrows</code> is the JUnit 5 option. <code>@Test(expected = ...)</code> is the older JUnit 4 style.",
     },
     {

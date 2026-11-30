@@ -339,9 +339,9 @@ registerExam("contracts", [
   {
     id: "mc6-rounded-hash", type: "mc", lec: [6], sec: "hashcode",
     q: "<code>Reading.equals</code> treats two readings as equal when their temperatures <b>round</b> to the same whole number. What must <code>hashCode</code> do?",
-    options: ["Hash the exact temperature", "Hash the rounded temperature, so equal readings get equal hash codes", "Return a random number", "Nothing; hashCode is independent of equals"],
+    options: ["Hash the exact temperature, since hashCode should use the full precision of the field", "Hash the rounded temperature, so equal readings get equal hash codes", "Hash the exact temperature and override equals to round it again inside hashCode", "Nothing: hashCode only needs to match equals for objects stored in a TreeSet"],
     answer: 1,
-    whys: ["Two readings that round the same (20.2 and 19.9) would be equal but hash differently, which breaks the contract.", null, "A random hash breaks the rule that equal objects must have equal hash codes (and even the same object would change hash).", "hashCode is tied to equals: equal objects must have equal hash codes."],
+    whys: ["Readings like 20.2 and 19.9 would be equal but hash differently, breaking the contract.", null, "Rounding inside equals is already done; the fix is making hashCode use the rounded value.", "hashCode must match equals for hash-based collections like HashSet and HashMap."],
     explain: "Equal objects must have equal hash codes, so hashCode has to see the values the same way equals does.",
   },
   {
@@ -356,18 +356,18 @@ registerExam("contracts", [
   {
     id: "mc6-override-both", type: "mc", lec: [6], sec: "hashcode",
     q: "<code>Room</code> overrides <code>equals</code> (same name ⇒ equal) but keeps Object’s <code>hashCode</code>. What goes wrong with <code>Set&lt;Room&gt; rooms = new HashSet&lt;&gt;()</code>?",
-    options: ["It won’t compile", "Two equal rooms usually get different hash codes, so the set can store both and contains() can miss", "HashSet ignores equals entirely, so nothing changes", "Every add throws an exception"],
+    options: ["It won’t compile: a class that overrides equals must also declare hashCode", "Two equal rooms usually get different hash codes, so the set can store both and contains() can miss", "Nothing changes: HashSet finds duplicates by calling equals on every element", "Each add() throws an IllegalStateException when the hash codes disagree with equals"],
     answer: 1,
-    whys: ["It compiles fine; the compiler doesn’t check the equals/hashCode contract.", null, "HashSet uses equals, but only within the bucket hashCode picks. Mismatched hashes skip that check.", "Nothing throws; the bug is silent: duplicates and missed lookups."],
+    whys: ["It compiles fine; the compiler doesn’t check the contract.", null, "HashSet only calls equals within the bucket hashCode picks.", "Nothing throws; the bug is silent duplicates and missed lookups."],
     explain: "Hash collections look in the bucket chosen by hashCode, then use equals. Equal objects must have equal hash codes, so override them together.",
   },
 
   {
     id: "mc6-tostring-default", type: "mc", lec: [6], sec: "tostring",
     q: "Without overriding <code>toString</code>, what does <code>System.out.println(light)</code> print?",
-    options: ["All of the object’s fields", "The class name and a hash code, like <code>DimmableLight@1b6d3586</code>", "Nothing", "A compile error"],
+    options: ["Each field’s name and value, like <code>DimmableLight[name=desk, brightness=40]</code>", "The class name and a hash code, like <code>DimmableLight@1b6d3586</code>", "The value returned by <code>identify()</code>, since it overrides Object’s description", "Only the hash code in hexadecimal, like <code>1b6d3586</code>"],
     answer: 1,
-    whys: ["Object doesn’t know your fields, so its toString can’t print them.", null, "Object has a default toString, so something always prints.", "Every class inherits toString from Object, so it compiles."],
+    whys: ["That’s what a record prints; Object’s toString doesn’t know your fields.", null, "toString and identify() are separate methods unless you connect them.", "It prints the class name before the hash code."],
     explain: "Object’s default toString isn’t very informative, which is why it’s worth overriding.",
   },
 
@@ -375,9 +375,9 @@ registerExam("contracts", [
   {
     id: "cal-equals-no-hash", type: "mc", lec: [6], sec: "hashcode",
     q: "<code>MeasuredIngredient</code> overrides <code>equals</code> (same name and amount) but <b>not</b> <code>hashCode</code>. Two equal ingredients are added to a <code>HashSet</code>. What happens?",
-    options: ["A compile error: both must be overridden together", "It compiles, but the set will probably keep both, because their hash codes come from <code>Object</code> and differ", "The set keeps one, because <code>HashSet</code> only calls <code>equals</code>", "A runtime exception when the second one is added"],
+    options: ["A compile error: equals and hashCode must be overridden together", "It compiles, but the set will probably keep both, since their hash codes come from <code>Object</code>", "The set keeps one, because <code>HashSet</code> calls equals on every element it holds", "A runtime exception when the second, equal ingredient is added to the set"],
     answer: 1,
-    whys: ["That’s a myth: the compiler doesn’t enforce overriding both. It’s a contract you must keep yourself.", null, "HashSet checks hashCode first. With different hash codes, equals is never even called.", "Nothing throws; the set just silently keeps both."],
+    whys: ["That’s a myth: the compiler doesn’t enforce overriding both.", null, "HashSet checks hashCode first; with different hash codes equals is never called.", "Nothing throws; the set silently keeps both."],
     explain: "Nothing enforces the contract; it’s on you. <code>HashSet</code> checks the hash first, so equal objects with different hash codes land in different buckets.",
   },
   {

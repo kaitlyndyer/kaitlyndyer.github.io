@@ -73,9 +73,9 @@ registerExam("specifications", [
   {
     id: "mc-chunking", type: "mc", lec: [6], sec: "why",
     q: "Why does lecture bring up “chunking” (about 7 ± 2 items in short-term memory)?",
-    options: ["To set a maximum method length", "Clear specs let you treat a whole method as one chunk, so you can reason about several pieces at once without reading their code", "To show that programs should have at most 7 classes", "To argue that a spec should list at most 7 conditions"],
+    options: ["To set a maximum method length of about seven statements", "Clear specs let you treat a whole method as one chunk, without reading its code", "To argue a class should have at most seven methods so readers can remember them", "To argue that a spec should list at most seven preconditions"],
     answer: 1,
-    whys: ["Chunking isn’t a rule about method length.", null, "Chunking isn’t a rule about class count.", "Chunking isn’t a rule about how many conditions a spec lists."],
+    whys: ["Chunking isn’t a rule about method length.", null, "Chunking isn’t a rule about class size.", "Chunking isn’t a rule about how many conditions a spec lists."],
     explain: "Modularization only helps if each module has a clear spec. Then a method is one “item” in your head, not its whole implementation.",
   },
   {
@@ -130,18 +130,18 @@ registerExam("specifications", [
   {
     id: "mc6-more-general", type: "mc", lec: [6], sec: "general",
     q: "Two specs for <code>int maxBrightness(List&lt;Light&gt; lights)</code>:<br>Spec A: “Sets best to 0, loops from index 0 to the end, replacing best whenever a brighter light is found, then returns best.”<br>Spec B: “Returns the highest brightness of any light in lights.”<br>What’s the key difference?",
-    options: ["B describes the result, so any correct way of finding the maximum is allowed; A dictates one algorithm", "A is better because it explains the algorithm", "B is less restrictive about which value is returned", "They allow exactly the same implementations"],
+    options: ["B describes the result, so any correct way of finding the maximum is allowed; A dictates one algorithm", "A is better, because describing the algorithm is more restrictive about the result", "B is less restrictive, because it doesn’t say which maximum is returned when there are ties", "They allow exactly the same implementations, because both find the maximum brightness"],
     answer: 0,
-    whys: [null, "Explaining the algorithm is what makes A less general.", "B says exactly which value is returned: the highest.", "A rules out correct implementations, like looping backward."],
+    whys: [null, "Describing the algorithm is what makes A less general, and it adds nothing about the result.", "With ties every maximum has the same value, so B is fully restrictive about what’s returned.", "A rules out correct implementations, like looping backward."],
     explain: "A is operational: it rules out correct implementations (looping backward, using streams…). B is behavioral and more general. (Both still need to say what happens for an empty list!)",
   },
 
   {
     id: "mc6-not-restrictive", type: "mc", lec: [6], sec: "restrictive",
     q: "“Returns the largest brightness in the list.” What makes this spec <b>not restrictive enough</b>?",
-    options: ["It’s too short", "It doesn’t say what happens for an empty or null list", "It mentions brightness", "It uses the word “largest”"],
+    options: ["It’s operational: it says how the maximum is found rather than what it is", "It doesn’t say what happens for an empty or null list", "It’s too general: it allows any brightness to be returned", "It’s ambiguous about whether brightness is a percentage"],
     answer: 1,
-    whys: ["Short is fine if it’s complete.", null, "Mentioning brightness is fine; it’s the domain.", "“Largest” is clear; the edge cases are what’s missing."],
+    whys: ["It says what the result is, not how to find it, so it isn’t operational.", null, "“Largest” pins down the value; the gap is the edge cases.", "Brightness is a domain term; the missing part is empty and null input."],
     explain: "Without that, throwing, returning 0, or returning -1 would all “meet” the spec.",
   },
   {
@@ -165,9 +165,9 @@ registerExam("specifications", [
   {
     id: "cal-spec-mergesort", type: "mc", lec: [6], sec: "general",
     q: "A spec for <code>sortByName(List&lt;Recipe&gt; recipes)</code> says: “Sorts the list using merge sort, comparing names one character at a time.” Which criterion does it most clearly fail?",
-    options: ["Restrictive, because it doesn’t mention null", "General, because it dictates <i>how</i> to sort and rules out other correct implementations", "Clear, because merge sort is hard to understand", "None. More detail always makes a spec better"],
+    options: ["Not restrictive, because it doesn’t say what happens for a null list", "Not general, because it dictates how to sort and rules out other correct implementations", "Not clear, because “comparing names one character at a time” is ambiguous", "None: describing the algorithm makes the spec more precise and therefore better"],
     answer: 1,
-    whys: ["Null handling might be missing, but the clearest failure is dictating the algorithm.", null, "Being unclear isn’t the main problem; it over-constrains.", "More detail can rule out correct implementations."],
+    whys: ["Null handling might be missing, but the clearest failure is dictating the algorithm.", null, "It’s clear enough; the problem is that it over-constrains.", "More detail about how can rule out correct implementations."],
     explain: "That’s an operational spec. Any algorithm that leaves the list sorted by name is correct; describe the result, not the steps.",
   },
   {
@@ -190,9 +190,9 @@ int max(int[] a)`,
   {
     id: "cal-spec-empty", type: "mc", lec: [6], sec: "restrictive",
     q: "A spec says: “<code>averageCalories(List&lt;Recipe&gt; recipes)</code>: returns the average calories of the recipes.” Which improvement makes it more <b>restrictive</b>?",
-    options: ["Saying it uses a for-each loop", "Saying what happens when the list is empty or null", "Renaming the parameter to <code>list</code>", "Adding that it is fast"],
+    options: ["Saying it uses a for-each loop, so callers know every recipe is visited", "Saying what happens when the list is empty or null", "Saying the average is computed with doubles to avoid integer division", "Saying the recipes are processed in the order they appear in the list"],
     answer: 1,
-    whys: ["Naming the loop makes the spec operational, which is less general, not more restrictive about results.", null, "A parameter name doesn’t change what the method promises.", "“Fast” is vague, and speed isn’t what the spec is missing."],
+    whys: ["Naming the loop makes the spec operational, which is less general, not more restrictive.", null, "That’s an implementation detail, not a promise about the result.", "That’s also how the average is computed, not what happens in the edge cases."],
     explain: "Restrictive specs consider all inputs. Without the empty case, an implementation that divides by zero would still meet the spec.",
   },
 ]);
