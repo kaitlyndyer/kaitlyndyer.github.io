@@ -59,9 +59,9 @@ System.out.println("made both");`,
   {
     id: "mc-pattern-why", type: "mc", lec: [7], sec: "pattern",
     q: "Why is <code>if (obj instanceof DimmableLight other)</code> considered <b>safer</b> than checking with <code>instanceof</code> and then casting?",
-    options: ["It runs faster", "The type you check and the type you bind can’t accidentally differ", "It catches NullPointerExceptions", "It also rejects subclasses of <code>DimmableLight</code>"],
+    options: ["It runs faster, because the JVM skips the separate checkcast instruction", "The type you check and the type you bind can’t accidentally differ", "It returns false instead of throwing when obj is null, unlike plain instanceof", "It rejects subclasses of <code>DimmableLight</code>, so only exact matches bind"],
     answer: 1,
-    whys: ["Speed isn’t the point; it compiles to about the same checks. The benefit is safety and brevity.", null, "instanceof is already false for null, with or without a pattern, so it doesn’t catch anything new.", "Pattern matching still matches subclasses, just like a plain instanceof."],
+    whys: ["Speed isn’t the point; the benefit is safety and brevity.", null, "Plain instanceof is already false for null; nothing new here.", "Pattern matching still matches subclasses, like plain instanceof."],
     explain: "With a separate cast you could check one type and cast to another. Pattern matching does both in one step.",
   },
   {

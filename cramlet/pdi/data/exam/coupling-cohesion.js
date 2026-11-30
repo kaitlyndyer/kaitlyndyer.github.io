@@ -3,9 +3,9 @@ registerExam("coupling-cohesion", [
   {
     id: "mc-report-hub", type: "mc", lec: [8], sec: "exposing",
     q: "<code>printCount(DeviceHub hub)</code> only ever calls <code>hub.getDevices().size()</code>. What is the main problem with this design?",
-    options: ["It’s slower than passing an int", "It’s coupled to all of <code>DeviceHub</code>, so testing it means building a whole hub", "It has too few parameters to be flexible", "It has low cohesion because it prints"],
+    options: ["It has low cohesion, because it both reads devices and prints", "It’s coupled to all of <code>DeviceHub</code>, so testing it means building a whole hub", "It breaks information hiding, because getDevices() exposes a mutable list", "It has too few parameters to be flexible for other device counts"],
     answer: 1,
-    whys: ["Speed isn’t the issue; the problem is the dependency on everything in DeviceHub.", null, "More parameters wouldn’t help. The problem is depending on a big object to use one number.", "Printing one count is a single purpose; the problem is coupling."],
+    whys: ["Printing one count is a single purpose; the problem is coupling.", null, "That may also be true, but the question is about what printCount depends on.", "More parameters wouldn’t help; ask only for what you need (the count)."],
     explain: "Ask for only what you need (the count or the list). Less coupling, and much easier to test.",
   },
   {
@@ -19,9 +19,9 @@ registerExam("coupling-cohesion", [
   {
     id: "mc-exposed-field", type: "mc", lec: [8], sec: "exposing",
     q: "<code>DeviceHub</code> exposes <code>public static List&lt;IoTDevice&gt; devices</code>, and three classes loop over it. The team switches to a <code>Map</code>. What happens?",
-    options: ["Nothing; the change is internal", "All three classes must change, because they depended on an exposed implementation detail", "Only <code>DeviceHub</code> recompiles", "The Map is converted automatically"],
+    options: ["Nothing outside changes, because a static field belongs to the class itself", "All three classes must change, since they depended on an exposed implementation detail", "Only DeviceHub changes, because the three classes access the field through the class", "The three classes keep compiling, because Map and List share the Collection interface"],
     answer: 1,
-    whys: ["The field is public, so it isn’t internal. Anyone who loops over it depends on it being a List.", null, "The other classes use List methods on the field, so they break too, not just DeviceHub.", "Java never converts between List and Map for you."],
+    whys: ["The field is public, so anyone looping over it depends on it being a List.", null, "Accessing it through the class name still uses List methods, so those classes break.", "Map isn’t a Collection, and list-specific code breaks anyway."],
     explain: "Exposing internals invites coupling. Keep the representation private behind methods.",
   },
   {
@@ -35,9 +35,9 @@ registerExam("coupling-cohesion", [
   {
     id: "mc-low-cohesion", type: "mc", lec: [8], sec: "cohesion",
     q: "A <code>DeviceManager</code> class schedules devices, sends email alerts, and parses config files. What is the main problem?",
-    options: ["Each method is too short", "Several unrelated jobs live together, so the class changes for many unrelated reasons and edits for one job risk the others", "It depends on too few other classes", "It should be split into records"],
+    options: ["It depends on too few other classes, so it re-implements things itself", "Unrelated jobs live together, so it changes for many reasons and edits risk the others", "It should be split into records, because its data and behavior are mixed", "It has high coupling, because scheduling, email and parsing call each other"],
     answer: 1,
-    whys: ["Method length isn’t the issue; the class does unrelated jobs.", null, "Few dependencies is a good thing (low coupling). The problem is mixed purposes.", "Records are for immutable data; splitting by purpose is the fix, not changing to records."],
+    whys: ["Few dependencies is a good thing (low coupling); the problem is mixed purposes.", null, "Records are for immutable data; splitting by purpose is the fix.", "Nothing says the jobs call each other; they’re just unrelated."],
     explain: "That’s low cohesion. A module with multiple purposes changes more often, and it’s harder to find where a change belongs.",
   },
 
@@ -60,17 +60,17 @@ registerExam("coupling-cohesion", [
   {
     id: "mc-count-not-enough", type: "mc", lec: [8], sec: "coupling",
     q: "Two designs each have 5 dependencies. Design A depends on <code>List</code> and interfaces; Design B depends on custom classes that change weekly. Which is true?",
-    options: ["They have identical coupling", "B is riskier: coupling also depends on how likely each dependency is to change", "A is riskier because interfaces change often", "Coupling only matters above 10 dependencies"],
+    options: ["They have identical coupling, because coupling is measured by the number of dependencies", "B is riskier: coupling also depends on how likely each dependency is to change", "A is riskier, because interfaces can have many implementations that all affect it", "B is safer, because custom classes are under the team’s control and can be fixed quickly"],
     answer: 1,
-    whys: ["Coupling isn’t just a count. It also depends on how likely each dependency is to change.", null, "List and stable interfaces rarely change, so they’re the safer dependencies.", "There’s no magic number. Even one unstable dependency can hurt."],
+    whys: ["Coupling isn’t just a count; how likely each dependency is to change matters.", null, "List and stable interfaces rarely change, so they’re the safer dependencies.", "Classes that change weekly are exactly the risky kind."],
     explain: "Coupling is more than a count. Ask how likely each dependency is to cause harm.",
   },
   {
     id: "mc-changeability-combo", type: "mc", lec: [8], sec: "cohesion",
     q: "Which combination best promotes changeability?",
-    options: ["High coupling, high cohesion", "Low coupling, high cohesion, and good information hiding", "Low coupling, low cohesion", "High coupling and public fields"],
+    options: ["High coupling and high cohesion, so related modules change together", "Low coupling, high cohesion, and good information hiding", "Low coupling and low cohesion, so each module stays small and independent", "High cohesion and public fields, so modules can share data without getters"],
     answer: 1,
-    whys: ["High coupling means changes ripple across modules.", null, "Low cohesion means each module changes for many reasons.", "Public fields expose internals, so that’s poor information hiding plus coupling."],
+    whys: ["High coupling means changes ripple across modules.", null, "Low cohesion means each module changes for many reasons.", "Public fields expose internals: poor hiding plus coupling."],
     explain: "The lecture’s summary: high cohesion, low coupling, good information hiding.",
   },
   {
@@ -99,9 +99,9 @@ registerExam("coupling-cohesion", [
     return recipe.getIngredients().get(i).getQuantity().toDecimal() * factor;
 }`,
     q: "The method compiles and works. What is the main design problem?",
-    options: ["Multiplying doubles is slow", "It depends on the internal structure of <code>Recipe</code>, its ingredient list and <code>MeasuredIngredient</code>, so it needs a whole recipe to test and breaks if any of them change", "It has low cohesion because it returns a double", "It violates the equals/hashCode contract"],
+    options: ["It has low cohesion, because it both navigates the recipe and does arithmetic", "It depends on Recipe’s internal structure, so it needs a whole recipe to test and breaks if that changes", "It breaks information hiding inside Quantity, because toDecimal() exposes its representation", "It violates Liskov substitution, because not every Quantity can be converted to a decimal"],
     answer: 1,
-    whys: ["Speed isn’t the issue. The problem is reaching through three objects to get a number.", null, "Returning a double is fine; the problem is coupling to Recipe’s internals.", "The method doesn’t touch equals or hashCode."],
+    whys: ["Navigating and multiplying serve one purpose; the problem is reaching through three objects.", null, "Returning a decimal is fine; the problem is the chain through Recipe’s internals.", "No subclass is involved; this is about coupling."],
     explain: "It only needs a <code>Quantity</code> (or a number). Ask for what you use, and the coupling and test setup shrink.",
   },
 ]);

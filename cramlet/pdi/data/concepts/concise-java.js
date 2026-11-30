@@ -132,9 +132,9 @@ warm.kelvin();     // 2700 (accessor named after the field)`,
     {
       type: "mc", lec: [7],
       q: "What’s the main advantage of <code>if (obj instanceof Fan f)</code> over an <code>instanceof</code> check followed by a cast?",
-      options: ["It runs on older Java versions", "It checks and binds in one step, so you can’t cast to the wrong type", "It works on primitives", "It makes <code>f</code> visible in the whole method"],
+      options: ["It also works for primitives like int, which an explicit cast can’t handle", "It checks and binds in one step, so you can’t cast to the wrong type", "It skips the type check when obj is null, so no NullPointerException is thrown", "It makes <code>f</code> visible in the whole method, not just the if block"],
       answer: 1,
-      whys: ["Pattern matching for instanceof is newer Java (16+), not older.", null, "instanceof works on references, not primitives like int.", "f is only in scope where the match is guaranteed, not the whole method."],
+      whys: ["instanceof works on references, not primitives.", null, "instanceof is already false for null, with or without a pattern.", "f is only in scope where the match is guaranteed."],
       explain: "Shorter and safer. <code>f</code> is only in scope where the match is guaranteed.",
     },
     {
@@ -156,9 +156,9 @@ warm.kelvin();     // 2700 (accessor named after the field)`,
     {
       type: "mc", lec: [7],
       q: "Which is the <b>best</b> fit for a record?",
-      options: ["A light whose brightness changes over time", "A value bundling a min and max reading returned from one method", "A class with many setters", "A class that must be subclassed"],
+      options: ["A light whose brightness is updated as the user moves a slider", "A value bundling a min and max reading returned from one method", "A device class that needs setters for each of its settings", "A base class that DimmableLight and Fan will both extend"],
       answer: 1,
-      whys: ["Records are immutable, so changing brightness would mean making a new object each time.", null, "Records have no setters, because their fields are final.", "Records are final, so they can’t be subclassed."],
+      whys: ["Records are immutable, so a changing brightness doesn’t fit.", null, "Records have no setters; their fields are final.", "Records are final, so they can’t be extended."],
       explain: "Records suit immutable data, like bundling several return values. They can’t be mutated or extended.",
     },
     {

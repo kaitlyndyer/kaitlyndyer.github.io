@@ -145,9 +145,9 @@ public double averageBrightness(List<Light> lights) {
     {
       type: "mc", lec: [4],
       q: "Why does the lecture say letting AI test its own generated code is a problem?",
-      options: ["AI can’t write tests", "It’s often self-defeating: the same blind spots produce both the code and the tests", "Tests are illegal for AI code", "AI tests are always too slow"],
+      options: ["AI-generated tests can’t run inside JUnit, so they need a separate harness to execute", "It’s often self-defeating: the same blind spots produce both the code and the tests", "AI tests only cover the happy path because models can’t write assertions for exceptions", "AI-written tests make the build slower than human tests, so CI times out"],
       answer: 1,
-      whys: ["AI can write tests. The issue is that they share the code’s blind spots.", null, "Nothing forbids testing AI code; it just shouldn’t be the only check.", "Speed isn’t the issue; independence is."],
+      whys: ["AI tests run in JUnit like any others. The problem is that they share the code’s blind spots.", null, "AI can write exception tests; the deeper issue is that tests and code come from the same assumptions.", "Speed isn’t the issue; independence of the check is."],
       explain: "Verification needs an independent check. Humans still need to understand and verify what’s produced.",
     },
   ],

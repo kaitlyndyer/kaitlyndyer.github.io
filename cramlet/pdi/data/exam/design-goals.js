@@ -212,9 +212,9 @@ void emptyListThrows() {
   {
     id: "mc-integral", type: "mc", lec: [4], sec: "non-functional",
     q: "What does “software engineering is the integral of programming over time” mean?",
-    options: ["Code should be rewritten from scratch regularly so it stays current", "Engineering is about how code holds up as it’s changed again and again over its life, not just whether it works today", "Older code is always better", "You should write code as fast as possible"],
+    options: ["Code should be rewritten from scratch regularly so it never accumulates outdated design", "Engineering is about how code holds up as it’s changed again and again over its life", "Programming effort adds up, so the best engineer is whoever writes the most code over time", "Software is engineered once at the start; after that, programming is just maintenance"],
     answer: 1,
-    whys: ["Rewriting from scratch throws away tested code. The quote is about how code holds up as it changes.", null, "Age doesn’t make code good. The point is that code must keep working well as it changes.", "Speed now often costs more later. Engineering cares about the whole life of the code."],
+    whys: ["Rewriting throws away tested code. The quote is about how code holds up as it keeps changing.", null, "The quote is about time and change, not about who writes the most code.", "The opposite: engineering is about the whole life of the code, not a one-time design."],
     explain: "Programming gets something working now; engineering adds up the cost of every future change. That’s why non-functional goals matter.",
   },
   {
@@ -232,17 +232,17 @@ registerExam("design-goals", [
   {
     id: "mc6-untestable", type: "mc", lec: [4], sec: "change-test",
     q: "A method reads its input from <code>System.in</code> and prints its result. It works perfectly. What is the main problem?",
-    options: ["It’s functionally incorrect", "It’s hard to test automatically, because a test can’t easily supply input or check output", "Printing is slower than returning", "Other methods can’t call it"],
+    options: ["It’s functionally incorrect, because console input can’t represent every valid argument", "It’s hard to test automatically: a test can’t easily supply input or check the output", "It has low cohesion, because reading and printing are two separate responsibilities", "It can’t be reused, because static methods that print can’t be called from other classes"],
     answer: 1,
-    whys: ["It works perfectly, so it is functionally correct.", null, "Speed isn’t the issue; tests can’t easily feed input or check output.", "Other methods can call it; they just can’t give it input or use its result."],
+    whys: ["It works perfectly, so it’s functionally correct; the problem is testing it.", null, "Possibly true, but the main problem named in lecture is that tests can’t feed input or check output.", "Other code can call it; it just can’t give it input or use its result."],
     explain: "Take input as parameters and return the result; then tests can call it directly.",
   },
   {
     id: "mc6-not-nonfunctional", type: "mc", lec: [4], sec: "non-functional",
     q: "Which is <b>not</b> a non-functional design goal from the lecture?",
-    options: ["Readability", "Changeability", "Returning the correct result", "Testability"],
+    options: ["Readability: how easily others understand the code", "Changeability: how easily the code can be modified", "Returning the correct result for every valid input", "Testability: how easily the code can be verified"],
     answer: 2,
-    whys: ["Readability is a non-functional goal: about how the code reads, not what it returns.", "Changeability is a non-functional goal: how easy the code is to change.", null, "Testability is a non-functional goal: how easy the code is to test."],
+    whys: ["Readability is a non-functional goal: how the code reads, not what it returns.", "Changeability is a non-functional goal: how easy the code is to change.", null, "Testability is a non-functional goal: how easy the code is to test."],
     explain: "Returning the correct result is functional correctness.",
   },
 ]);

@@ -148,7 +148,7 @@ System.out.println(safeNames.size()); // No warning`,
     {
       type: "mc", lec: [6],
       q: "Where does <code>@NullMarked</code> usually go?",
-      options: ["On every method", "In <code>package-info.java</code>, on the package", "In <code>build.gradle</code>", "On each field"],
+      options: ["On every method whose parameters might be null", "In <code>package-info.java</code>, on the package", "In <code>build.gradle</code>, as a compiler flag", "On each field that should never hold null"],
       answer: 1,
       whys: ["You put it once on the package, not on every method.", null, "It’s a Java annotation, not a build setting.", "You put it once on the package, not on each field."],
       explain: "Marking the package makes all types in it non-null by default.",

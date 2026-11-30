@@ -130,9 +130,9 @@ for (String r : rooms) {           // every Collection is Iterable
     {
       type: "mc", lec: [3],
       q: "You need to store device names in the order they were added and quickly check whether a name exists. Which fits best?",
-      options: ["<code>TreeSet</code>", "<code>HashSet</code>", "<code>LinkedHashSet</code>", "An array"],
+      options: ["<code>TreeSet</code>: sorted, with fast lookup", "<code>HashSet</code>: fast lookup, no duplicates", "<code>LinkedHashSet</code>: insertion order, fast lookup", "<code>ArrayList</code>: insertion order, contains()"],
       answer: 2,
-      whys: ["A TreeSet sorts the names, so the order they were added is lost.", "A HashSet has a fast contains, but its order is unpredictable.", null, "An array needs a linear search for contains and has a fixed size."],
+      whys: ["A TreeSet sorts the names, so insertion order is lost.", "A HashSet has fast contains, but its order is unpredictable.", null, "An ArrayList keeps order, but contains() is a linear search."],
       explain: "<code>LinkedHashSet</code> combines a hash table (fast <code>contains</code>) with a linked list that keeps <b>insertion order</b>.",
     },
     {
@@ -146,9 +146,9 @@ for (String r : rooms) {           // every Collection is Iterable
     {
       type: "mc", lec: [3],
       q: "What happens when you add a duplicate element to a <code>Set</code>?",
-      options: ["It throws an exception", "The set stores two copies", "Nothing. Adding a duplicate has no effect.", "It replaces the whole set"],
+      options: ["It throws an IllegalArgumentException", "It stores a second copy next to the first", "Nothing: add() returns false and the set is unchanged", "It replaces the old element with the new one"],
       answer: 2,
-      whys: ["Set.add doesn’t throw on a duplicate; it just returns false.", "Sets never store duplicates, which is the whole point of a Set.", null, "Only the duplicate add is ignored; the rest of the set is unchanged."],
+      whys: ["Set.add doesn’t throw on a duplicate; it returns false.", "Sets never store duplicates.", null, "The existing element stays; the new one is ignored."],
       explain: "Sets hold unique elements, so a duplicate add is simply ignored.",
     },
     {

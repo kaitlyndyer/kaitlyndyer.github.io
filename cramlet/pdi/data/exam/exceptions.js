@@ -124,9 +124,9 @@ registerExam("exceptions", [
   {
     id: "mc6-checked-diff", type: "mc", lec: [2], sec: "types",
     q: "<code>loadRooms()</code> opens a file and can throw <code>FileNotFoundException</code>. <code>setBrightness()</code> can throw <code>IllegalArgumentException</code>. Which statement is correct?",
-    options: ["Callers of loadRooms must catch the exception or declare it with throws; callers of setBrightness don’t have to", "Both must be declared with throws", "Neither can be caught", "IllegalArgumentException is checked because it’s about arguments"],
+    options: ["Callers of loadRooms must catch or declare the exception; callers of setBrightness don’t have to", "Both methods must declare their exception with throws, and both callers must catch it", "Neither exception can be caught, because both extend Error rather than Exception", "IllegalArgumentException is checked, because invalid arguments must always be handled"],
     answer: 0,
-    whys: [null, "IllegalArgumentException is unchecked, so it doesn’t need a throws clause.", "Both can be caught with try/catch.", "Checked vs. unchecked depends on the class hierarchy, not the name. IllegalArgumentException extends RuntimeException."],
+    whys: [null, "IllegalArgumentException is unchecked, so it needs no throws clause.", "Both extend Exception and can be caught with try/catch.", "Checked vs. unchecked depends on the class hierarchy; IllegalArgumentException extends RuntimeException."],
     explain: "FileNotFoundException is a <b>checked</b> exception (the compiler enforces handling). IllegalArgumentException extends RuntimeException, so it’s <b>unchecked</b>.",
   },
 
@@ -141,17 +141,17 @@ registerExam("exceptions", [
   {
     id: "mc6-finally", type: "mc", lec: [2], sec: "catching",
     q: "When does a <code>finally</code> block run?",
-    options: ["Only when an exception is thrown", "Only when no exception is thrown", "After the try (and any catch), whether or not an exception happened", "Only if the method returns void"],
+    options: ["Only when an exception is thrown and not caught by a catch block", "Only when the try block finishes normally without any exception", "After the try (and any catch), whether or not an exception happened", "Only when the method returns void, since a return skips finally"],
     answer: 2,
-    whys: ["finally also runs when nothing is thrown.", "finally also runs when an exception is thrown.", null, "finally doesn’t care about the return type."],
+    whys: ["finally also runs when nothing is thrown, or when the exception is caught.", "finally also runs when an exception is thrown.", null, "finally runs even when the try block returns."],
     explain: "That’s why it’s used for cleanup, like closing resources.",
   },
   {
     id: "mc6-recipe", type: "mc", lec: [2], sec: "recipe",
     q: "Which order matches the lecture’s recipe for handling errors?",
-    options: ["Throw first, then try to prevent", "Prevent the error if you can, else recover locally if it makes sense, else throw", "Always catch everything", "Print an error and continue"],
+    options: ["Throw first so the caller decides, then add prevention only where crashes happen", "Prevent the error if you can, else recover locally if it makes sense, else throw", "Catch every exception where it happens, so errors never propagate to callers", "Log the error and continue with a default value, so the program never stops"],
     answer: 1,
-    whys: ["Prevention comes first; throwing is the last resort.", null, "Catching everything hides real bugs.", "Printing and continuing means the program goes on with bad state."],
+    whys: ["Prevention comes first; throwing is the last resort.", null, "Catching everything hides real bugs from callers.", "Continuing with a default means the program goes on in a bad state."],
     explain: "Throwing is the last resort, but silently ignoring a problem is never the answer.",
   },
 

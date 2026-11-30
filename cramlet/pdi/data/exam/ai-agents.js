@@ -1,0 +1,51 @@
+// Exam questions for AI Programming Agents (lecture 12). See ../../../course/exam.js for the format.
+registerExam("ai-agents", [
+  {
+    id: "mc-vibe", type: "mc", lec: [12], sec: "vibe",
+    q: "A developer has an agent generate an entire data-export feature, runs it once, sees a file appear, and merges it without reading the code. Which best describes this?",
+    options: ["The vibe-coding trap: accepting AI output without applying domain knowledge to evaluate it", "Effective delegation: the agent wrote the feature and the developer verified that it runs", "Test-driven use of AI: running the feature once acts as an end-to-end test", "Artifact-driven development: the exported file is the artifact the output is compared to"],
+    answer: 0,
+    whys: [null, "Running it once isn’t evaluating it; nobody reviewed the code.", "One run isn’t a test suite, and there are no assertions.", "Nothing was compared against a design or spec artifact."],
+    explain: "Running it once isn’t evaluation.",
+  },
+  {
+    id: "mc-cant-evaluate", type: "mc", lec: [12], sec: "vibe",
+    q: "Which is a red flag that you should <b>stop</b> using AI for a task?",
+    options: ["You can’t evaluate whether its output is correct", "The output compiles on the first try", "You gave it clear success criteria", "You saved the plan in PLAN.md"],
+    answer: 0,
+    whys: [null, "That’s fine, though still review it.", "That’s good practice.", "That’s good practice."],
+    explain: "If you can’t evaluate it, you can’t safely use it.",
+  },
+  {
+    id: "mc-workflow-order", type: "mc", lec: [12], sec: "workflow",
+    q: "What is the correct order of the AI workflow from lecture?",
+    options: ["Identify → Engage → Evaluate → Calibrate → Tweak → Finalize", "Engage → Identify → Calibrate → Evaluate → Tweak → Finalize", "Identify → Engage → Tweak → Evaluate → Calibrate → Finalize", "Identify → Evaluate → Engage → Calibrate → Finalize → Tweak"],
+    answer: 0,
+    whys: [null, "You identify what the AI needs before prompting it.", "Evaluate and calibrate before tweaking to your standards.", "You can’t evaluate output before engaging the AI."],
+    explain: "Figure out what’s needed, prompt, judge, refine, adapt, document.",
+  },
+  {
+    id: "mc-limits", type: "mc", lec: [12], sec: "what",
+    q: "Which is a <b>limitation</b> of LLM-based coding agents?",
+    options: ["They can hallucinate plausible but wrong APIs and lack project-specific design rationale", "They can only follow patterns from your own repository, not from other projects", "They can’t use compiler errors or test results to improve their output", "They forget the conversation after each message, so every prompt starts fresh"],
+    answer: 0,
+    whys: [null, "Cross-domain pattern transfer is one of their strengths.", "Coding agents do iterate on compiler and test feedback.", "Context lasts for a session; it’s a new session that starts fresh."],
+    explain: "Their limits resemble an inexperienced developer’s.",
+  },
+  {
+    id: "mc-prompt", type: "mc", lec: [12], sec: "workflow",
+    q: "Which prompt is most likely to get useful output?",
+    options: ["“Add CSV export to <code>RecipeExporter</code>, following <code>JsonExporter</code>; quote commas; add tests for empty recipes.”", "“Add CSV export to the recipe app. Make it good and well tested, like the rest of the code.”", "The whole codebase pasted in, followed by “Add CSV export wherever it fits best.”", "“You are an expert Java developer. Write the best possible CSV exporter for recipes.”"],
+    answer: 0,
+    whys: [null, "No success criteria or pattern to follow, so the output will be generic.", "Too much context with no focus; the important parts get lost.", "A role line doesn’t replace context, criteria and deliverables."],
+    explain: "Context at the right level, success criteria, deliverables.",
+  },
+  {
+    id: "mc-learning-debt", type: "mc", lec: [12], sec: "vibe",
+    q: "“Could I do this task myself, given enough time?” If the honest answer is no, the lecture says you risk…",
+    options: ["Learning debt and deskilling", "Nothing; that’s what AI is for", "Faster promotion", "Better test coverage"],
+    answer: 0,
+    whys: [null, "You won’t be able to evaluate or maintain the result.", "No.", "Unrelated."],
+    explain: "Pay the learning tax: do some of it by hand.",
+  },
+]);

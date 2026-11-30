@@ -3,7 +3,7 @@ registerExam("readable-code", [
   {
     id: "mc-style-tools", type: "mc", lec: [7], sec: "style",
     q: "A team wants every file formatted the same way without arguing about it in code review. What does the lecture suggest?",
-    options: ["Ask everyone to be careful", "Enforce the style automatically with tools like Spotless/google-java-format and Checkstyle", "Let each developer use their own style", "Only format code before releases"],
+    options: ["Write the style rules in a README and remind people during code review", "Enforce the style automatically with tools like Spotless/google-java-format and Checkstyle", "Let each developer use their own style; consistency matters only within a file", "Have one team member reformat all code by hand before each release"],
     answer: 1,
     whys: ["Relying on people remembering doesn’t scale; tools enforce it every time.", null, "Mixed styles mean more mental effort for every reader.", "Style matters every time someone reads the code, not just at release."],
     explain: "Style is easy to enforce automatically, so it doesn’t depend on people remembering.",
@@ -27,7 +27,7 @@ registerExam("readable-code", [
   {
     id: "mc-lexicon", type: "mc", lec: [7], sec: "consistency",
     q: "What is a <b>lexicon</b> in the context of naming?",
-    options: ["A tool that renames variables automatically", "A documented mapping from domain concepts to the canonical words used in the code", "A list of Java keywords", "A dictionary of abbreviations everyone should use"],
+    options: ["A tool that renames variables automatically to match Java naming conventions", "A documented mapping from domain concepts to the canonical words used in the code", "The list of identifiers the compiler reserves, such as class, record and var", "A shared list of abbreviations that keeps names short across the codebase"],
     answer: 1,
     whys: ["A lexicon is a document people agree on, not a tool.", null, "A lexicon is about the project’s domain words, not Java keywords.", "A lexicon is about consistent domain words, not shortcuts."],
     explain: "It records which word means which concept, which is especially valuable on big teams and long-lived projects.",
@@ -59,9 +59,9 @@ registerExam("readable-code", [
   {
     id: "mc-bus-factor", type: "mc", lec: [7], sec: "over-time",
     q: "Only the two original authors can understand a project’s code. Which risk is this?",
-    options: ["Hyrum’s Law", "A bus-factor problem: the project depends on a few people", "Low cohesion", "Low coupling"],
+    options: ["Hyrum’s Law: users depend on behavior the authors never promised", "A bus-factor problem: the project depends on a few people", "Low cohesion: the code mixes several unrelated responsibilities", "Specification debt: the code works but its specs are ambiguous"],
     answer: 1,
-    whys: ["Hyrum’s Law is about users relying on behavior, not a few people knowing the code.", null, "Cohesion is about a module’s purpose, not who understands it.", "Low coupling is good, and it isn’t about people."],
+    whys: ["Hyrum’s Law is about users relying on behavior, not a few people knowing the code.", null, "Cohesion is about a module’s purpose, not who understands it.", "Spec debt is about unclear specs; this is about knowledge held by only two people."],
     explain: "Readable code lets others take over, which cuts onboarding cost and keeps a project alive.",
   },
   {

@@ -333,9 +333,9 @@ registerConcept({
         }
     }
 }`,
-      options: ["It throws a NullPointerException", "It fails silently: nothing is logged or reported", "It activates a default scene", "It retries forever"],
+      options: ["It throws a NullPointerException on the next line that uses the scene", "It fails silently: nothing is logged or reported, and nothing activates", "It falls back to activating the area’s default scene instead", "It retries the lookup on the parent area until a scene is found"],
       answer: 1,
-      whys: ["The if (scene != null) check stops the NullPointerException.", null, "Nothing in the code picks a default.", "There’s no loop that retries."],
+      whys: ["The if (scene != null) check prevents the NullPointerException.", null, "Nothing in the code picks a default scene.", "There’s no loop or retry on the parent area."],
       explain: "The <code>if (scene != null)</code> just skips everything, so the caller never learns something went wrong.",
     },
     {

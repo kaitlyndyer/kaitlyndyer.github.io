@@ -139,18 +139,18 @@ registerExam("interfaces", [
   {
     id: "mc6-why-abstract", type: "mc", lec: [2], sec: "base-class",
     q: "<code>BaseIoTDevice</code> stores the name and on/off state that every device shares, but each device describes itself differently in <code>identify()</code>. What does declaring <code>BaseIoTDevice</code> <code>abstract</code> accomplish?",
-    options: ["It lets the class hold shared code while forcing each device to supply identify(), and nobody can create a bare BaseIoTDevice", "It hides the class from other packages", "It makes every field final", "It allows the class to extend two parents"],
+    options: ["It holds shared code while forcing each device to supply identify(), and can’t be instantiated", "It hides the class from other packages, so only subclasses in the same package can use it", "It makes the shared fields final, so subclasses can’t accidentally change a device’s name", "It lets each device extend BaseIoTDevice and another base class at the same time"],
     answer: 0,
-    whys: [null, "abstract doesn’t affect package visibility.", "abstract doesn’t make fields final.", "Java classes can only extend one parent, abstract or not."],
+    whys: [null, "abstract doesn’t affect package visibility.", "abstract doesn’t make fields final.", "Java classes extend only one parent, abstract or not."],
     explain: "An abstract class is a partial blueprint: real shared code, plus abstract methods subclasses must implement. Since it’s incomplete, <code>new BaseIoTDevice(…)</code> isn’t allowed.",
   },
 
   {
     id: "mc6-interface-vs-abstract", type: "mc", lec: [2], sec: "three-kinds",
     q: "Which is a key difference between an interface and an abstract class?",
-    options: ["A class can implement many interfaces but extend only one class", "Interfaces can have constructors", "Abstract classes can’t have fields", "Interfaces can be instantiated"],
+    options: ["A class can implement many interfaces but extend only one class", "An interface can declare constructors that every implementer must call", "An abstract class can’t declare fields, only abstract and concrete methods", "An interface can be instantiated directly if all its methods have defaults"],
     answer: 0,
-    whys: [null, "Interfaces can’t have constructors.", "Abstract classes can have fields.", "Interfaces can’t be instantiated."],
+    whys: [null, "Interfaces can’t have constructors.", "Abstract classes can have fields (BaseIoTDevice stores the name).", "Interfaces can never be instantiated, defaults or not."],
     explain: "Single inheritance of classes, multiple implementation of interfaces. That’s why capabilities like Switchable are interfaces.",
   },
   {

@@ -177,9 +177,9 @@ registerConcept({
     {
       type: "mc", lec: [2],
       q: "Which statement about inheritance in Java is true?",
-      options: ["A class can extend several classes", "A class extends exactly one class and can implement many interfaces", "Interfaces can’t extend anything", "Subclasses can’t override methods"],
+      options: ["A class can extend several classes as long as they don’t share method names", "A class extends exactly one class and can implement many interfaces", "Interfaces can’t extend other interfaces, only classes can extend each other", "A subclass can override a method only if the parent declares it abstract"],
       answer: 1,
-      whys: ["Java allows only one superclass.", null, "Interfaces can extend other interfaces.", "Overriding is a core part of inheritance."],
+      whys: ["Java allows exactly one superclass, whatever the method names.", null, "Interfaces can extend other interfaces.", "Any non-final, non-private method can be overridden."],
       explain: "One superclass, many interfaces.",
     },
     {
@@ -208,9 +208,9 @@ registerConcept({
     {
       type: "mc", lec: [2], ref: "devices-l2",
       q: "Why must <code>BaseIoTDevice</code> be declared <code>abstract</code>?",
-      options: ["Because it has fields", "Because it doesn’t implement <code>identify()</code> from IoTDevice", "Because it has a constructor", "Because it’s used as a parent"],
+      options: ["Because it declares protected fields that only subclasses should use", "Because it doesn’t implement <code>identify()</code> from IoTDevice", "Because its constructor is called by every subclass through super()", "Because any class that is used as a parent must be marked abstract"],
       answer: 1,
-      whys: ["Concrete classes can have fields too.", null, "Concrete classes have constructors too.", "Concrete classes can be parents too."],
+      whys: ["Concrete classes can have protected fields too.", null, "Every class has a constructor that subclasses call through super().", "Concrete classes can be parents too."],
       explain: "A class that doesn’t implement all of the abstract methods it inherits must itself be abstract.",
     },
     {

@@ -165,25 +165,25 @@ class Light {
     {
       type: "mc", lec: [8],
       q: "<code>notify(Order order)</code> only ever uses <code>order.customer.email</code>. What’s the main design problem?",
-      options: ["It’s slower than passing a String", "It’s coupled to the whole Order/Customer structure, so tests must build a full Order", "It violates the equals contract", "Nothing; passing objects is always better"],
+      options: ["It has low cohesion, because sending a notification and reading an Order are two jobs", "It’s coupled to the whole Order/Customer structure, so tests must build a full Order", "It breaks information hiding, because Order’s fields should be private", "Nothing: passing the whole Order makes future changes easier"],
       answer: 1,
-      whys: ["Speed isn’t the problem; coupling and testability are.", null, "The method doesn’t touch equals.", "Pass what you need. Bigger parameters mean more coupling."],
+      whys: ["Sending a notification is one job; the problem is depending on the whole Order.", null, "Hiding Order’s fields wouldn’t change that the method needs a whole Order.", "Pass what you need; bigger parameters mean more coupling."],
       explain: "Ask only for what you need. Taking the email directly lowers coupling and makes testing easy.",
     },
     {
       type: "mc", lec: [8],
       q: "A <code>Helpers</code> class contains <code>formatPrice()</code>, <code>parseCsv()</code>, and <code>sendAlert()</code>. What’s the main problem?",
-      options: ["The class will be too slow", "Low cohesion: unrelated responsibilities, so it changes for many unrelated reasons", "High coupling between the three methods", "The methods must be made private"],
+      options: ["High coupling, because each method will call the other two", "Low cohesion: unrelated responsibilities, so it changes for many reasons", "Poor information hiding, because the methods should be private", "Nothing, as long as each method is short and well tested"],
       answer: 1,
-      whys: ["Speed isn’t the issue; mixed responsibilities are.", null, "The methods don’t depend on each other. The problem is that they’re unrelated.", "Making them private would hide them, but the mix of purposes remains."],
+      whys: ["The methods don’t call each other; the problem is that they’re unrelated.", null, "Making them private wouldn’t fix the mix of purposes.", "Short methods don’t fix a class with unrelated jobs."],
       explain: "Utility grab-bags are hard to navigate, and a change for one purpose risks the others.",
     },
     {
       type: "mc", lec: [8],
       q: "Why is <code>ecoMode()</code> with an <code>instanceof Light</code> / <code>instanceof Fan</code> chain a coupling problem?",
-      options: ["instanceof doesn’t compile on interfaces", "Its logic depends on each device type, so new devices or device changes force it to change", "It makes the hub immutable", "It’s a cohesion problem only"],
+      options: ["It’s a cohesion problem only: ecoMode does too many things", "Its logic depends on each device type, so device changes force it to change", "instanceof on an interface type is unchecked, so it can fail at runtime", "It breaks Liskov substitution, because Light and Fan behave differently"],
       answer: 1,
-      whys: ["instanceof compiles fine on interfaces.", null, "instanceof doesn’t affect mutability.", "It’s logic coupling: the hub depends on every concrete device type."],
+      whys: ["It’s a coupling problem: the logic depends on each device type.", null, "instanceof is a safe runtime check; it doesn’t fail.", "Light and Fan aren’t subclasses breaking a parent’s promises."],
       explain: "That’s logic coupling: even though the data is typed as IoTDevice, the logic knows every device.",
     },
     {
@@ -197,9 +197,9 @@ class Light {
     {
       type: "mc", lec: [8],
       q: "Why does a module with an <b>incomplete</b> purpose hurt changeability?",
-      options: ["It runs out of memory", "It must change whenever the other modules it relies on change", "It can’t be compiled separately", "It has too many methods"],
+      options: ["It has too many methods, so it changes for many reasons", "It must change whenever the modules it relies on change", "It can’t be tested in isolation, so its bugs are found late", "It exposes too many public fields to the modules around it"],
       answer: 1,
-      whys: ["Memory isn’t related to a module’s purpose.", null, "Cohesion doesn’t affect separate compilation.", "An incomplete purpose usually means too few responsibilities, not too many methods."],
+      whys: ["Too many methods usually means multiple purposes, the other cohesion problem.", null, "Testability may suffer, but the reason given in lecture is changes in the modules it relies on.", "Public fields are an information-hiding problem, not an incomplete purpose."],
       explain: "Highly cohesive modules are self-sufficient: one purpose, fulfilled fully.",
     },
     {

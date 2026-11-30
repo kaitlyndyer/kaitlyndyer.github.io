@@ -177,9 +177,9 @@ for (int i = 0; i < 10; i++) {
     {
       type: "mc", lec: [7],
       q: "In <code>rooms.sort(Comparator.comparingInt(Room::getArea))</code>, what does <code>Room::getArea</code> do?",
-      options: ["It calls getArea once, before sorting starts", "It hands the comparator the getArea method, which it calls on each Room it compares", "It requires getArea to be a static method", "It creates a new Room for every element"],
+      options: ["It calls getArea once before sorting starts and sorts by that single value", "It hands the comparator the getArea method, which it calls on each Room it compares", "It requires getArea to be static, because method references only work on static methods", "It sorts rooms by the order in which their getArea methods were declared"],
       answer: 1,
-      whys: ["It isn’t called up front. comparingInt calls it each time it compares two rooms.", null, "It refers to an instance method; Room::getArea is called on each Room.", "No Rooms are created; it calls getArea on existing ones."],
+      whys: ["comparingInt calls getArea each time it compares two rooms.", null, "Room::getArea refers to an instance method, called on each Room.", "It sorts by area, the value getArea returns."],
       explain: "A method reference passes the method itself as a value; <code>comparingInt</code> calls it on each pair of objects it compares.",
     },
     {

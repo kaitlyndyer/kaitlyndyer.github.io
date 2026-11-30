@@ -133,9 +133,9 @@ registerConcept({
     {
       type: "mc", lec: [3],
       q: "What’s the main benefit of try-with-resources?",
-      options: ["It makes reading faster", "The resource is closed automatically, even if an exception occurs", "It removes the need to catch exceptions", "It reads the whole file at once"],
+      options: ["It reads the whole file into memory at once, so later reads are faster", "The resource is closed automatically, even if an exception occurs", "It turns checked IOExceptions into unchecked ones, so no catch is needed", "It retries the read automatically if the file is temporarily locked"],
       answer: 1,
-      whys: ["Closing doesn’t change reading speed.", null, "Checked exceptions still need to be caught or declared.", "It doesn’t change how much is read; it only closes the resource."],
+      whys: ["try-with-resources doesn’t change how data is read.", null, "Checked exceptions still have to be caught or declared.", "It doesn’t retry anything; it only closes the resource."],
       explain: "It’s equivalent to a <code>finally</code> block that calls <code>close()</code>, without the boilerplate.",
     },
     {
@@ -149,9 +149,9 @@ registerConcept({
     {
       type: "mc", lec: [3],
       q: "Why must <code>new Scanner(new File(\"input.txt\"))</code> be inside a try/catch (or declared)?",
-      options: ["Scanner is abstract", "It can throw <code>FileNotFoundException</code>, a checked exception", "Files are always missing", "It can’t. That code never compiles."],
+      options: ["Scanner’s constructor is abstract, so it must be wrapped in a try block", "It can throw <code>FileNotFoundException</code>, a checked exception", "It throws NullPointerException if the file is missing, which must be caught", "Every constructor that takes a File is required to be inside try-with-resources"],
       answer: 1,
-      whys: ["Scanner is a concrete class, and you can create one.", null, "Files aren’t always missing, but the compiler can’t know, so it makes you handle the case.", "It compiles if you catch or declare the exception."],
+      whys: ["Scanner is a concrete class; the issue is the exception its constructor declares.", null, "A missing file causes FileNotFoundException, which is checked, not NullPointerException.", "Plain try/catch or a throws clause also compiles."],
       explain: "Checked exceptions must be caught or declared, and the compiler enforces it.",
     },
     {

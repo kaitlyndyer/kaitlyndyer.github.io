@@ -228,9 +228,9 @@ registerExam("types-generics", [
   {
     id: "mc6-raw-why", type: "mc", lec: [3], sec: "raw",
     q: "Why does Java still allow raw types like <code>List list = new ArrayList();</code>?",
-    options: ["They’re faster than generic types", "For backward compatibility with code written before generics (Java 5)", "Because they’re type-safe", "So lists can hold primitives"],
+    options: ["Raw types skip type checks at runtime, so they’re faster than generic types", "For backward compatibility with code written before generics (Java 5)", "Raw types are type-safe because the compiler infers the element type", "Raw types let a list hold primitives like int without autoboxing"],
     answer: 1,
-    whys: ["Raw types aren’t faster.", null, "Raw types aren’t type-safe.", "Raw types can’t hold primitives either."],
+    whys: ["Raw types aren’t faster; generics are erased at run time anyway.", null, "Raw types aren’t type-safe; that’s the whole problem with them.", "No list can hold primitives directly, raw or generic."],
     explain: "Raw types exist only for old code. They skip type checking, which is why this course treats their warnings as errors.",
   },
   {
@@ -244,9 +244,9 @@ registerExam("types-generics", [
   {
     id: "mc6-generics-benefit", type: "mc", lec: [3], sec: "problem",
     q: "What problem do generics solve compared with a list that stores <code>Object</code>?",
-    options: ["Lists of Object can’t be iterated", "The compiler can reject wrong element types, instead of a ClassCastException at runtime", "Generic lists use less memory", "Generics let a <code>List</code> hold primitives like <code>int</code> directly"],
+    options: ["A list of Object can’t be iterated with for-each, but a generic list can", "The compiler can reject wrong element types instead of a ClassCastException at runtime", "Generic lists store their type at runtime, so they use less memory per element", "Generics let a List hold primitives like int directly, avoiding wrapper objects"],
     answer: 1,
-    whys: ["Object lists can be iterated.", null, "Generics don’t save memory.", "Generics need wrappers like Integer for primitives."],
+    whys: ["Object lists can be iterated with for-each.", null, "Generics are erased at run time; they don’t save memory.", "Generics need wrappers like Integer for primitives."],
     explain: "With <code>List&lt;Light&gt;</code>, adding a Fan is a compile error. With a list of Object, the mistake shows up later as a bad cast.",
   },
   {
@@ -266,9 +266,9 @@ items.add(new ExactQuantity(2.5, Unit.CUP));
 items.add("2 cups");
 Quantity q = (Quantity) items.get(1);`,
     q: "What happens with this code?",
-    options: ["A compile error on the second <code>add</code>", "It compiles, then throws a <code>ClassCastException</code> at the cast, a bug <code>List&lt;Quantity&gt;</code> would have caught at compile time", "It runs fine; the string is converted to a <code>Quantity</code>", "<code>ArrayList</code> doesn’t compile without a type argument"],
+    options: ["A compile error on the second <code>add</code>, because the list was created holding Quantity", "It compiles, then throws a <code>ClassCastException</code> at the cast", "It runs fine: the String is converted to a <code>Quantity</code> by toString", "A compile error on <code>new ArrayList()</code>, because a type argument is required"],
     answer: 1,
-    whys: ["A raw List accepts anything, so it compiles.", null, "Java never converts a String to a Quantity.", "Raw types compile, with a warning."],
+    whys: ["A raw List accepts anything, so the add compiles.", null, "Java never converts a String into a Quantity.", "Raw types compile, with only a warning."],
     explain: "A raw <code>List</code> accepts anything, so the mistake only shows up at runtime. Generics move the check to compile time.",
   },
   {
